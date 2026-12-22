@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/inter-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/inter-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/inter-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/inter-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('./assets/fonts/manrope-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('./assets/fonts/manrope-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('./assets/fonts/manrope-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Oswald';
+  src: url('./assets/fonts/oswald-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Anton';
+  src: url('./assets/fonts/anton-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-main: #071225;
+  --bg-secondary: #101D35;
+  --clock-card: #17243A;
+  --clock-highlight: #24354D;
+  --text-primary: #F7E9CC;
+  --text-secondary: #BCC5D4;
+  --accent-orange: #FFAD65;
+  --btn-start: #FFC27E;
+  --btn-end: #FF9B50;
+  --border-glass: rgba(255, 255, 255, 0.18);
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-clock: 'Oswald', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom sleek volume slider */
+input[type='range'].orange-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].orange-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+input[type='range'].orange-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #FFAD65;
+  box-shadow: 0 0 8px rgba(255, 173, 101, 0.65);
+  margin-top: -4.5px;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].orange-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type='range'].orange-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+input[type='range'].orange-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: none;
+  border-radius: 999px;
+  background: #FFAD65;
+  box-shadow: 0 0 8px rgba(255, 173, 101, 0.65);
+}
+
+/* Subtle custom scrollbar for drawers/modals */
+.subtle-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.subtle-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.subtle-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+/* Background atmospheric animations */
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.95); }
+  50% { opacity: 0.9; transform: scale(1.15); }
+}
+
+@keyframes fogDrift {
+  0% { transform: translateX(-4%) translateY(0); opacity: 0.22; }
+  50% { transform: translateX(4%) translateY(-4px); opacity: 0.36; }
+  100% { transform: translateX(-4%) translateY(0); opacity: 0.22; }
+}
+
+@keyframes moonPulse {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.06); }
+}
+
+@keyframes waterShimmer {
+  0%, 100% { opacity: 0.14; transform: translateX(-1%); }
+  50% { opacity: 0.28; transform: translateX(1%); }
+}
+
+@keyframes rainFall {
+  0% { transform: translate3d(8px, -12vh, 0) rotate(12deg); opacity: 0; }
+  12% { opacity: 0.55; }
+  88% { opacity: 0.55; }
+  100% { transform: translate3d(-48px, 112vh, 0) rotate(12deg); opacity: 0; }
+}
+
+@keyframes lightningFlash {
+  0%, 88%, 92%, 96%, 100% { opacity: 0; }
+  89% { opacity: 0.22; }
+  90.5% { opacity: 0.04; }
+  93% { opacity: 0.34; }
+  95% { opacity: 0.06; }
+}
+
+@keyframes emberRise {
+  0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
+  20% { opacity: 0.75; }
+  80% { opacity: 0.45; }
+  100% { transform: translateY(-45vh) translateX(18px) scale(0.3); opacity: 0; }
+}
+
+@keyframes auroraWave {
+  0%, 100% { transform: translateX(-6%) scaleY(1); opacity: 0.35; }
+  50% { transform: translateX(6%) scaleY(1.12); opacity: 0.6; }
+}
+
+@keyframes snowFall {
+  0% { transform: translate3d(0, -8vh, 0); opacity: 0; }
+  15% { opacity: 0.8; }
+  85% { opacity: 0.8; }
+  100% { transform: translate3d(28px, 108vh, 0); opacity: 0; }
+}
+
+@keyframes sakuraDrift {
+  0% { transform: translate3d(-15px, -8vh, 0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.72; }
+  85% { opacity: 0.65; }
+  100% { transform: translate3d(45px, 108vh, 0) rotate(220deg); opacity: 0; }
+}
+
