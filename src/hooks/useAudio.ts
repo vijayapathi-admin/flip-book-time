@@ -2,24 +2,26 @@ import { useCallback, useEffect, useRef } from 'react';
 import { Howl, Howler } from 'howler';
 import { AmbientSoundId, useSettingsStore } from '../store/settingsStore';
 
+const BASE = import.meta.env.BASE_URL;
+
 export const AMBIENT_TRACKS: { id: AmbientSoundId; label: string; src: string | null }[] = [
-  { id: 'night-rain', label: 'Night rain & thunder', src: '/sounds/night-rain.ogg' },
-  { id: 'heavy-rain', label: 'Heavy rain', src: '/sounds/heavy-rain.ogg' },
-  { id: 'rain-on-roof', label: 'Rain on roof', src: '/sounds/rain-on-roof.ogg' },
-  { id: 'light-rain', label: 'Light rain', src: '/sounds/light-rain.ogg' },
-  { id: 'thunderstorm', label: 'Thunderstorm', src: '/sounds/thunderstorm.ogg' },
-  { id: 'thunderstorm-deep', label: 'Deep thunderstorm', src: '/sounds/thunder-storm-2.ogg' },
-  { id: 'distant-thunder', label: 'Distant thunder', src: '/sounds/distant-thunder.ogg' },
-  { id: 'fireplace', label: 'Fireplace', src: '/sounds/fireplace.ogg' },
-  { id: 'ocean-waves', label: 'Ocean waves', src: '/sounds/ocean-waves.ogg' },
-  { id: 'forest-night', label: 'Forest night', src: '/sounds/forest-night.wav' },
-  { id: 'coffee-shop', label: 'Coffee shop', src: '/sounds/coffee-shop.ogg' },
-  { id: 'keyboard-typing', label: 'Keyboard typing', src: '/sounds/keyboard-typing.wav' },
-  { id: 'brown-noise', label: 'Brown noise', src: '/sounds/brown-noise.wav' },
-  { id: 'white-noise', label: 'White noise', src: '/sounds/white-noise.wav' },
-  { id: 'lofi-music', label: 'Lo-fi music', src: '/sounds/lofi-music.wav' },
-  { id: 'midnight-piano', label: 'Midnight piano', src: '/sounds/midnight-piano.wav' },
-  { id: 'deep-space-pad', label: 'Deep space pad', src: '/sounds/deep-space-pad.wav' },
+  { id: 'night-rain', label: 'Night rain & thunder', src: `${BASE}sounds/night-rain.ogg` },
+  { id: 'heavy-rain', label: 'Heavy rain', src: `${BASE}sounds/heavy-rain.ogg` },
+  { id: 'rain-on-roof', label: 'Rain on roof', src: `${BASE}sounds/rain-on-roof.ogg` },
+  { id: 'light-rain', label: 'Light rain', src: `${BASE}sounds/light-rain.ogg` },
+  { id: 'thunderstorm', label: 'Thunderstorm', src: `${BASE}sounds/thunderstorm.ogg` },
+  { id: 'thunderstorm-deep', label: 'Deep thunderstorm', src: `${BASE}sounds/thunder-storm-2.ogg` },
+  { id: 'distant-thunder', label: 'Distant thunder', src: `${BASE}sounds/distant-thunder.ogg` },
+  { id: 'fireplace', label: 'Fireplace', src: `${BASE}sounds/fireplace.ogg` },
+  { id: 'ocean-waves', label: 'Ocean waves', src: `${BASE}sounds/ocean-waves.ogg` },
+  { id: 'forest-night', label: 'Forest night', src: `${BASE}sounds/forest-night.wav` },
+  { id: 'coffee-shop', label: 'Coffee shop', src: `${BASE}sounds/coffee-shop.ogg` },
+  { id: 'keyboard-typing', label: 'Keyboard typing', src: `${BASE}sounds/keyboard-typing.wav` },
+  { id: 'brown-noise', label: 'Brown noise', src: `${BASE}sounds/brown-noise.wav` },
+  { id: 'white-noise', label: 'White noise', src: `${BASE}sounds/white-noise.wav` },
+  { id: 'lofi-music', label: 'Lo-fi music', src: `${BASE}sounds/lofi-music.wav` },
+  { id: 'midnight-piano', label: 'Midnight piano', src: `${BASE}sounds/midnight-piano.wav` },
+  { id: 'deep-space-pad', label: 'Deep space pad', src: `${BASE}sounds/deep-space-pad.wav` },
   { id: 'silence', label: 'Silence', src: null },
 ];
 
@@ -32,13 +34,13 @@ let tickHowl: Howl | null = null;
 
 function ensureUISounds() {
   if (!flipHowl) {
-    flipHowl = new Howl({ src: ['/sounds/flip.wav'], volume: 0.35, preload: true });
+    flipHowl = new Howl({ src: [`${BASE}sounds/flip.wav`], volume: 0.35, preload: true });
   }
   if (!chimeHowl) {
-    chimeHowl = new Howl({ src: ['/sounds/chime.wav'], volume: 0.7, preload: true });
+    chimeHowl = new Howl({ src: [`${BASE}sounds/chime.wav`], volume: 0.7, preload: true });
   }
   if (!tickHowl) {
-    tickHowl = new Howl({ src: ['/sounds/tick.wav'], volume: 0.25, preload: true });
+    tickHowl = new Howl({ src: [`${BASE}sounds/tick.wav`], volume: 0.25, preload: true });
   }
 }
 

@@ -3,7 +3,10 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+const base = process.env.VITE_BASE_PATH || '/';
+
 export default defineConfig({
+  base,
   plugins: [
     react(),
     tailwindcss(),
@@ -24,29 +27,29 @@ export default defineConfig({
         orientation: 'any',
         theme_color: '#071225',
         background_color: '#071225',
-        start_url: '/',
-        scope: '/',
+        start_url: base,
+        scope: base,
         icons: [
           {
-            src: '/icons/icon-192x192.png',
+            src: `${base}icons/icon-192x192.png`,
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: '/icons/icon-512x512.png',
+            src: `${base}icons/icon-512x512.png`,
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: '/icons/icon-512x512-maskable.png',
+            src: `${base}icons/icon-512x512-maskable.png`,
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
           },
           {
-            src: '/icons/apple-touch-icon-180x180.png',
+            src: `${base}icons/apple-touch-icon-180x180.png`,
             sizes: '180x180',
             type: 'image/png',
             purpose: 'any',
@@ -56,7 +59,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,jpg,webp,svg,woff2,wav,mp3,ogg}'],
         maximumFileSizeToCacheInBytes: 25 * 1024 * 1024,
-        navigateFallback: '/index.html',
+        navigateFallback: `${base}index.html`,
         runtimeCaching: [
           {
             urlPattern: ({ request }) => request.destination === 'audio',
@@ -74,4 +77,3 @@ export default defineConfig({
     }),
   ],
 });
-
