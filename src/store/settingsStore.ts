@@ -3,6 +3,9 @@ import { persist } from 'zustand/middleware';
 import { idbSet } from '../utils/storage';
 
 export type BackgroundTheme =
+  | 'auto-day-night'
+  | 'morning-sunrise'
+  | 'morning-mist'
   | 'midnight-lake'
   | 'rainy-night'
   | 'thunderstorm'
@@ -84,7 +87,7 @@ export interface SettingsState {
 export type SettingsData = Omit<SettingsState, 'updateSetting' | 'resetSettings'>;
 
 export const DEFAULT_SETTINGS: SettingsData = {
-  backgroundTheme: 'midnight-lake',
+  backgroundTheme: 'auto-day-night',
   clockColor: 'classic-navy',
   clockSize: 'standard',
   clockFont: 'oswald',

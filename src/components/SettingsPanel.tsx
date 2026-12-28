@@ -147,6 +147,9 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                       }
                       className="w-full rounded-xl bg-[#17243A] border border-white/15 px-3 py-2 text-xs sm:text-sm text-[#F7E9CC] outline-none"
                     >
+                      <option value="auto-day-night">Auto (AM / PM)</option>
+                      <option value="morning-sunrise">Morning Sunrise</option>
+                      <option value="morning-mist">Morning Mist</option>
                       <option value="midnight-lake">Midnight Lake</option>
                       <option value="rainy-night">Rainy Night</option>
                       <option value="thunderstorm">Thunderstorm</option>

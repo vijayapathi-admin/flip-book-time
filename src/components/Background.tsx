@@ -1,5 +1,6 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import midnightLakeBg from '../assets/backgrounds/midnight-lake.jpg';
+import sunriseVillageBg from '../assets/backgrounds/sunrise-village.jpg';
 import { useSettingsStore } from '../store/settingsStore';
 
 const STARS = Array.from({ length: 24 }, (_, i) => ({
@@ -43,19 +44,51 @@ const PETALS = Array.from({ length: 18 }, (_, i) => ({
   duration: `${9 + (i % 4) * 1.8}s`,
 }));
 
+const SUN_MOTES = Array.from({ length: 16 }, (_, i) => ({
+  id: i,
+  left: `${((i * 19.3 + 12) % 78) + 10}%`,
+  top: `${((i * 14.9 + 18) % 52) + 16}%`,
+  size: 2 + (i % 3) * 1.2,
+  delay: `${(i * 0.7) % 6}s`,
+  duration: `${6 + (i % 4) * 1.6}s`,
+}));
+
+function isDaytimeNow(date: Date): boolean {
+  const mins = date.getHours() * 60 + date.getMinutes();
+  // Morning sunrise & daytime: 05:30 AM – 05:59 PM
+  return mins >= 5 * 60 + 30 && mins < 18 * 60;
+}
+
 export const Background: React.FC = () => {
   const theme = useSettingsStore((s) => s.backgroundTheme);
   const brightness = useSettingsStore((s) => s.brightness);
   const animationIntensity = useSettingsStore((s) => s.animationIntensity);
   const reducedMotion = useSettingsStore((s) => s.reducedMotion);
 
+  const [isDaytime, setIsDaytime] = useState(() => isDaytimeNow(new Date()));
+
+  useEffect(() => {
+    const check = () => setIsDaytime(isDaytimeNow(new Date()));
+    check();
+    const id = window.setInterval(check, 30000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const effectiveTheme =
+    theme === 'auto-day-night' ? (isDaytime ? 'morning-sunrise' : 'midnight-lake') : theme;
+
   const animate = !reducedMotion && animationIntensity !== 'minimal';
-  const isPureDark = theme === 'dark-obsidian';
-  const isRainy = theme === 'rainy-night' || theme === 'thunderstorm';
+  const isPureDark = effectiveTheme === 'dark-obsidian';
+  const isMorning = effectiveTheme === 'morning-sunrise' || effectiveTheme === 'morning-mist';
+  const isRainy = effectiveTheme === 'rainy-night' || effectiveTheme === 'thunderstorm';
 
   const filterStyle = useMemo(() => {
     const b = brightness / 100;
-    switch (theme) {
+    switch (effectiveTheme) {
+      case 'morning-sunrise':
+        return `brightness(${b * 0.92}) contrast(1.03) saturate(1.06)`;
+      case 'morning-mist':
+        return `brightness(${b * 0.88}) contrast(0.98) saturate(0.84) hue-rotate(-8deg)`;
       case 'rainy-night':
         return `brightness(${b * 0.72}) contrast(1.08) saturate(0.75) hue-rotate(8deg)`;
       case 'thunderstorm':
@@ -75,7 +108,7 @@ export const Background: React.FC = () => {
       default:
         return `brightness(${b})`;
     }
-  }, [theme, brightness]);
+  }, [effectiveTheme, brightness]);
 
   return (
     <div
@@ -85,10 +118,10 @@ export const Background: React.FC = () => {
     >
       {!isPureDark ? (
         <img
-          src={midnightLakeBg}
+          src={isMorning ? sunriseVillageBg : midnightLakeBg}
           alt=""
           aria-hidden="true"
-          className="w-full h-full object-cover object-center transition-[filter] duration-500"
+          className="w-full h-full object-cover object-center transition-[filter,opacity] duration-700"
           style={{ filter: filterStyle }}
         />
       ) : (
@@ -101,14 +134,77 @@ export const Background: React.FC = () => {
         />
       )}
 
+      {/* Morning Sunrise Animations: Rising Sun Glow, Sunbeams, Birds, Sunlit Motes */}
+      {animate && isMorning && (
+        <div className="absolute inset-0 overflow-hidden">
+          {/* Rising sun radial glow between the hills */}
+          <div
+            className="absolute rounded-full"
+            style={{
+              top: '18%',
+              right: '24%',
+              width: 'clamp(180px, 24vw, 380px)',
+              height: 'clamp(180px, 24vw, 380px)',
+              background:
+                'radial-gradient(circle, rgba(255, 224, 150, 0.34) 0%, rgba(255, 173, 101, 0.12) 48%, transparent 74%)',
+              animation: 'sunGlowPulse 8s ease-in-out infinite',
+            }}
+          />
+
+          {/* Soft diagonal golden sunbeams */}
+          {animationIntensity === 'full' && (
+            <div
+              className="absolute -top-12 right-[18%] w-[36vw] h-[75vh] origin-top"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(255, 220, 155, 0.22) 0%, rgba(255, 194, 126, 0.06) 55%, transparent 100%)',
+                filter: 'blur(26px)',
+                animation: 'sunbeamSway 12s ease-in-out infinite',
+              }}
+            />
+          )}
+
+          {/* Floating golden sunlit dust motes */}
+          {SUN_MOTES.map((mote) => (
+            <span
+              key={mote.id}
+              className="absolute rounded-full bg-[#FFE4B5]"
+              style={{
+                left: mote.left,
+                top: mote.top,
+                width: mote.size,
+                height: mote.size,
+                boxShadow: '0 0 8px rgba(255, 224, 170, 0.85)',
+                animation: `moteFloat ${mote.duration} ease-in-out ${mote.delay} infinite`,
+              }}
+            />
+          ))}
+
+          {/* Distant morning birds gliding across the valley */}
+          {animationIntensity === 'full' && (
+            <div
+              className="absolute top-[20%] left-0 flex items-center gap-3 text-[#17243A]/55"
+              style={{ animation: 'birdGlide 28s linear 2s infinite' }}
+            >
+              <svg width="16" height="8" viewBox="0 0 16 8" fill="none">
+                <path d="M1 6C3.5 2 6.5 2 8 5C9.5 2 12.5 2 15 6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+              </svg>
+              <svg width="12" height="6" viewBox="0 0 16 8" fill="none" className="translate-y-1.5">
+                <path d="M1 6C3.5 2 6.5 2 8 5C9.5 2 12.5 2 15 6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+              </svg>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Arctic Aurora & Cyber Midnight atmospheric glow */}
-      {(theme === 'arctic-aurora' || theme === 'cyber-midnight') && (
+      {(effectiveTheme === 'arctic-aurora' || effectiveTheme === 'cyber-midnight') && (
         <div className="absolute inset-0 overflow-hidden">
           <div
             className="absolute -top-10 left-[8%] right-[8%] h-[42%] rounded-full"
             style={{
               background:
-                theme === 'cyber-midnight'
+                effectiveTheme === 'cyber-midnight'
                   ? 'linear-gradient(120deg, rgba(139, 92, 246, 0.18) 0%, rgba(56, 189, 248, 0.14) 50%, rgba(236, 72, 153, 0.12) 100%)'
                   : 'linear-gradient(120deg, rgba(45, 212, 191, 0.16) 0%, rgba(56, 189, 248, 0.14) 45%, rgba(167, 139, 250, 0.14) 100%)',
               filter: 'blur(48px)',
@@ -118,8 +214,8 @@ export const Background: React.FC = () => {
         </div>
       )}
 
-      {/* Twinkling stars (clear sky themes) */}
-      {animate && !isPureDark && !isRainy && theme !== 'snowfall-pine' && (
+      {/* Twinkling stars (clear night sky themes) */}
+      {animate && !isPureDark && !isMorning && !isRainy && effectiveTheme !== 'snowfall-pine' && (
         <div className="absolute inset-0">
           {STARS.map((star) => (
             <span
@@ -138,8 +234,8 @@ export const Background: React.FC = () => {
         </div>
       )}
 
-      {/* Moon glow */}
-      {animate && !isPureDark && !isRainy && (
+      {/* Moon glow (night themes) */}
+      {animate && !isPureDark && !isMorning && !isRainy && (
         <div
           className="absolute rounded-full"
           style={{
@@ -148,7 +244,7 @@ export const Background: React.FC = () => {
             width: 'clamp(120px, 16vw, 240px)',
             height: 'clamp(120px, 16vw, 240px)',
             background:
-              theme === 'golden-dusk'
+              effectiveTheme === 'golden-dusk'
                 ? 'radial-gradient(circle, rgba(255, 194, 126, 0.24) 0%, rgba(255, 155, 80, 0.06) 55%, transparent 75%)'
                 : 'radial-gradient(circle, rgba(255, 224, 170, 0.16) 0%, rgba(255, 173, 101, 0.04) 55%, transparent 75%)',
             animation: 'moonPulse 7s ease-in-out infinite',
@@ -174,7 +270,7 @@ export const Background: React.FC = () => {
       )}
 
       {/* Subtle distant lightning glow for Thunderstorm */}
-      {animate && theme === 'thunderstorm' && (
+      {animate && effectiveTheme === 'thunderstorm' && (
         <div
           className="absolute inset-0 bg-[#cfe0ff]"
           style={{
@@ -185,7 +281,7 @@ export const Background: React.FC = () => {
       )}
 
       {/* Rising warm embers for Cozy Cabin & Embers */}
-      {animate && theme === 'cozy-embers' && (
+      {animate && effectiveTheme === 'cozy-embers' && (
         <div className="absolute inset-0 overflow-hidden">
           {EMBERS.map((e) => (
             <span
@@ -205,7 +301,7 @@ export const Background: React.FC = () => {
       )}
 
       {/* Snowfall Pine */}
-      {animate && theme === 'snowfall-pine' && (
+      {animate && effectiveTheme === 'snowfall-pine' && (
         <div className="absolute inset-0 overflow-hidden">
           {SNOWFLAKES.map((f) => (
             <span
@@ -224,7 +320,7 @@ export const Background: React.FC = () => {
       )}
 
       {/* Sakura Night */}
-      {animate && theme === 'sakura-night' && (
+      {animate && effectiveTheme === 'sakura-night' && (
         <div className="absolute inset-0 overflow-hidden">
           {PETALS.map((p) => (
             <span
@@ -239,15 +335,16 @@ export const Background: React.FC = () => {
         </div>
       )}
 
-      {/* Soft drifting atmospheric fog over the lake */}
+      {/* Soft drifting atmospheric fog over the lake/valley */}
       {animate && animationIntensity === 'full' && !isPureDark && (
         <div
           className="absolute left-0 right-0"
           style={{
             bottom: '22%',
             height: '18%',
-            background:
-              'linear-gradient(90deg, transparent 0%, rgba(188, 197, 212, 0.12) 35%, rgba(188, 197, 212, 0.16) 65%, transparent 100%)',
+            background: isMorning
+              ? 'linear-gradient(90deg, transparent 0%, rgba(255, 240, 218, 0.2) 35%, rgba(255, 235, 205, 0.24) 65%, transparent 100%)'
+              : 'linear-gradient(90deg, transparent 0%, rgba(188, 197, 212, 0.12) 35%, rgba(188, 197, 212, 0.16) 65%, transparent 100%)',
             filter: 'blur(24px)',
             animation: 'fogDrift 22s ease-in-out infinite',
           }}
@@ -259,20 +356,22 @@ export const Background: React.FC = () => {
         <div
           className="absolute left-[15%] right-[15%] bottom-[6%] h-[16%]"
           style={{
-            background:
-              'radial-gradient(ellipse at center, rgba(255, 194, 126, 0.12) 0%, transparent 70%)',
+            background: isMorning
+              ? 'radial-gradient(ellipse at center, rgba(255, 208, 130, 0.2) 0%, transparent 70%)'
+              : 'radial-gradient(ellipse at center, rgba(255, 194, 126, 0.12) 0%, transparent 70%)',
             filter: 'blur(18px)',
             animation: 'waterShimmer 9s ease-in-out infinite',
           }}
         />
       )}
 
-      {/* Subtle vignette for contrast & readability */}
+      {/* Subtle vignette for contrast & readability (also keeps header/footer crisp on bright morning sky) */}
       <div
         className="absolute inset-0"
         style={{
-          background:
-            'radial-gradient(circle at center, rgba(7, 18, 37, 0.12) 35%, rgba(7, 18, 37, 0.62) 100%)',
+          background: isMorning
+            ? 'linear-gradient(180deg, rgba(7, 18, 37, 0.42) 0%, rgba(7, 18, 37, 0.18) 45%, rgba(7, 18, 37, 0.48) 100%)'
+            : 'radial-gradient(circle at center, rgba(7, 18, 37, 0.12) 35%, rgba(7, 18, 37, 0.62) 100%)',
         }}
       />
     </div>

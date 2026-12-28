@@ -220,3 +220,27 @@ input[type='range'].orange-slider::-moz-range-thumb {
   100% { transform: translate3d(45px, 108vh, 0) rotate(220deg); opacity: 0; }
 }
 
+@keyframes sunGlowPulse {
+  0%, 100% { opacity: 0.48; transform: scale(1); }
+  50% { opacity: 0.78; transform: scale(1.08); }
+}
+
+@keyframes sunbeamSway {
+  0%, 100% { opacity: 0.16; transform: rotate(-18deg) scaleX(0.95); }
+  50% { opacity: 0.3; transform: rotate(-14deg) scaleX(1.06); }
+}
+
+@keyframes moteFloat {
+  0% { transform: translate3d(0, 12px, 0) scale(0.8); opacity: 0; }
+  25% { opacity: 0.65; }
+  75% { opacity: 0.45; }
+  100% { transform: translate3d(24px, -48px, 0) scale(1.1); opacity: 0; }
+}
+
+@keyframes birdGlide {
+  0% { transform: translate3d(-12vw, 14px, 0) scale(0.85); opacity: 0; }
+  12% { opacity: 0.55; }
+  88% { opacity: 0.55; }
+  100% { transform: translate3d(112vw, -18px, 0) scale(1); opacity: 0; }
+}
+
