@@ -11,20 +11,33 @@ interface FlipClockProps {
 }
 
 const COLOR_MAP = {
+  'transparent-glass': {
+    bg: 'rgba(12, 22, 40, 0.34)',
+    top: 'rgba(255, 255, 255, 0.12)',
+    dark: 'rgba(7, 15, 29, 0.42)',
+    blur: 'blur(14px)',
+    border: 'rgba(255, 255, 255, 0.26)',
+  },
   'classic-navy': {
     bg: '#17243A',
     top: '#20314D',
     dark: '#131E32',
+    blur: 'none',
+    border: 'rgba(255, 255, 255, 0.13)',
   },
   obsidian: {
     bg: '#111622',
     top: '#192132',
     dark: '#0D111B',
+    blur: 'none',
+    border: 'rgba(255, 255, 255, 0.13)',
   },
   'slate-blue': {
     bg: '#1E2E47',
     top: '#273B59',
     dark: '#18253A',
+    blur: 'none',
+    border: 'rgba(255, 255, 255, 0.15)',
   },
 };
 
@@ -58,6 +71,8 @@ export const FlipClock: React.FC<FlipClockProps> = ({ digits, ampm, onDigitFlip 
         '--card-bg': palette.bg,
         '--card-top': palette.top,
         '--card-bg-dark': palette.dark,
+        '--card-blur': palette.blur,
+        '--card-border': palette.border,
         '--font-clock': clockFont === 'anton' ? "'Anton', sans-serif" : "'Oswald', sans-serif",
       } as React.CSSProperties;
     }
@@ -75,6 +90,8 @@ export const FlipClock: React.FC<FlipClockProps> = ({ digits, ampm, onDigitFlip 
       '--card-bg': palette.bg,
       '--card-top': palette.top,
       '--card-bg-dark': palette.dark,
+      '--card-blur': palette.blur,
+      '--card-border': palette.border,
       '--font-clock': clockFont === 'anton' ? "'Anton', sans-serif" : "'Oswald', sans-serif",
     } as React.CSSProperties;
   }, [clockColor, clockSize, clockFont, isSix]);

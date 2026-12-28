@@ -16,7 +16,7 @@ export type BackgroundTheme =
   | 'sakura-night'
   | 'golden-dusk'
   | 'snowfall-pine';
-export type ClockColorTheme = 'classic-navy' | 'obsidian' | 'slate-blue';
+export type ClockColorTheme = 'transparent-glass' | 'classic-navy' | 'obsidian' | 'slate-blue';
 export type ClockSize = 'compact' | 'standard' | 'large';
 export type ClockFont = 'oswald' | 'anton';
 export type UIFont = 'inter' | 'manrope';
@@ -25,6 +25,9 @@ export type FlipSpeed = 'slow' | 'classic' | 'fast';
 
 export type AmbientSoundId =
   | 'night-rain'
+  | 'morning-farm'
+  | 'morning-village'
+  | 'daytime-forest'
   | 'heavy-rain'
   | 'rain-on-roof'
   | 'light-rain'
@@ -88,7 +91,7 @@ export type SettingsData = Omit<SettingsState, 'updateSetting' | 'resetSettings'
 
 export const DEFAULT_SETTINGS: SettingsData = {
   backgroundTheme: 'auto-day-night',
-  clockColor: 'classic-navy',
+  clockColor: 'transparent-glass',
   clockSize: 'standard',
   clockFont: 'oswald',
   uiFont: 'inter',

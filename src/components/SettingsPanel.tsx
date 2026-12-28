@@ -172,6 +172,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                       }
                       className="w-full rounded-xl bg-[#17243A] border border-white/15 px-3 py-2 text-xs sm:text-sm text-[#F7E9CC] outline-none"
                     >
+                      <option value="transparent-glass">Transparent Glass</option>
                       <option value="classic-navy">Classic Navy</option>
                       <option value="obsidian">Obsidian</option>
                       <option value="slate-blue">Slate Blue</option>

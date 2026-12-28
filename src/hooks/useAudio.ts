@@ -5,6 +5,9 @@ import { AmbientSoundId, useSettingsStore } from '../store/settingsStore';
 const BASE = import.meta.env.BASE_URL;
 
 export const AMBIENT_TRACKS: { id: AmbientSoundId; label: string; src: string | null }[] = [
+  { id: 'morning-farm', label: 'Morning farm & birds', src: `${BASE}sounds/morning-birds.ogg` },
+  { id: 'morning-village', label: 'Morning village animals', src: `${BASE}sounds/morning-village.ogg` },
+  { id: 'daytime-forest', label: 'Daytime forest', src: `${BASE}sounds/daytime-forest.ogg` },
   { id: 'night-rain', label: 'Night rain & thunder', src: `${BASE}sounds/night-rain.ogg` },
   { id: 'heavy-rain', label: 'Heavy rain', src: `${BASE}sounds/heavy-rain.ogg` },
   { id: 'rain-on-roof', label: 'Rain on roof', src: `${BASE}sounds/rain-on-roof.ogg` },
